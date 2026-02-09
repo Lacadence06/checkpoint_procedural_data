@@ -1,0 +1,7 @@
+PROCEDURE dot_product(v1, v2, ps)
+BEGIN
+    ps <- 0
+    FOR i FROM 0 TO LENGTH(v1)-1 DO
+        ps <- ps + v1[i] * v2[i]
+    ENDFOR
+END

@@ -1,0 +1,36 @@
+BEGIN
+    // Déclaration des tableaux
+    A[0..3] <- [3, 1, 7, 9]
+    B[0..4] <- [2, 4, 1, 9, 3]
+    somme <- 0
+
+    // Vérifier les éléments de A qui ne sont pas dans B
+    FOR i FROM 0 TO 3 DO
+        distinct <- TRUE
+        FOR j FROM 0 TO 4 DO
+            IF A[i] = B[j] THEN
+                distinct <- FALSE
+                BREAK
+            ENDIF
+        ENDFOR
+        IF distinct = TRUE THEN
+            somme <- somme + A[i]
+        ENDIF
+    ENDFOR
+
+    // Vérifier les éléments de B qui ne sont pas dans A
+    FOR i FROM 0 TO 4 DO
+        distinct <- TRUE
+        FOR j FROM 0 TO 3 DO
+            IF B[i] = A[j] THEN
+                distinct <- FALSE
+                BREAK
+            ENDIF
+        ENDFOR
+        IF distinct = TRUE THEN
+            somme <- somme + B[i]
+        ENDIF
+    ENDFOR
+
+    PRINT "La somme des éléments distincts est : ", somme
+END
